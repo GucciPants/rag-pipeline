@@ -4,7 +4,7 @@ A Retrieval Augmented Generation (RAG) pipeline built with FastAPI, Celery, Redi
 
 ## Overview
 
-This project demonstrates a production-grade RAG system that:
+This project demonstrates a RAG system that:
 
 - **Ingests documents** from files (PDF, DOCX, DOC, HTML, TXT, MD)
 - **Embeds text** using OpenRouter API with local fallback
@@ -59,7 +59,7 @@ This project demonstrates a production-grade RAG system that:
 - **Response caching**: Redis-based caching to reduce LLM calls
 - **Prometheus metrics**: Full observability
 - **Health checks**: Redis and Qdrant availability
-- **Production-ready**: Error handling, logging, rate limiting
+- **Ready to use**: Error handling, logging, rate limiting
 - **User-friendly frontend**: Upload, query, and manage documents easily
 
 ## API Endpoints
@@ -185,7 +185,7 @@ This project demonstrates:
 
 - **Full-stack development**: From API to database
 - **Async processing**: Celery for background tasks
-- **Production concerns**: Logging, monitoring, health checks
+- **Implementation details**: Logging, monitoring, health checks
 - **Containerization**: Full Docker setup
 - **Scalability design**: Horizontally scalable architecture
 - **Modern AI integration**: OpenRouter API + local fallback
