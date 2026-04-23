@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Pipeline - AI Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RAG Pipeline</h1>
+            <p class="subtitle">Document-based search and answering</p>
+            <div class="status-indicator" id="status">
+                <span class="dot"></span>
+                <span class="text">Loading...</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Upload Document</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".txt,.md,.pdf,.docx,.html,.doc" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag &amp; drop or <button type="button" class="link-btn" onclick="document.getElementById('fileInput').click()">click to select</button></p>
+                        <p class="hint">txt, md, pdf, docx, doc, html</p>
+                    </div>
+                    <div class="upload-progress" id="uploadProgress" hidden>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">Processing...</p>
+                    </div>
+                </div>
+                <div class="upload-result" id="uploadResult" hidden>
+                    <p class="success"></p>
+                    <p class="details"></p>
+                </div>
+            </section>
+
+            <section class="query-section">
+                <h2>Ask a Question</h2>
+                <form id="queryForm" class="query-form">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="Enter your question..."
+                        rows="3"
+                        required></textarea>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Send</span>
+                        <div class="spinner" id="querySpinner" hidden></div>
+                    </button>
+                </form>
+                <div class="query-result" id="queryResult" hidden>
+                    <h3>Answer</h3>
+                    <div class="answer" id="answerText"></div>
+                    <div class="sources" id="sources">
+                        <h4>Sources</h4>
+                        <ul id="sourcesList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="documents-section">
+                <h2>Documents</h2>
+                <div class="documents-header">
+                    <button class="btn btn-secondary" onclick="loadDocuments()">Refresh</button>
+                    <span class="doc-count" id="docCount"></span>
+                </div>
+                <div class="documents-list" id="documentsList">
+                    <p class="empty">No documents uploaded</p>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="statDocs">-</span>
+                        <span class="stat-label">Documents</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="statChunks">-</span>
+                        <span class="stat-label">Chunks</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="statQueries">-</span>
+                        <span class="stat-label">Queries</span>
+                    </div>
+                </div>
+                <div class="metrics-note">
+                    <a href="/metrics" target="_blank">Prometheus metrics →</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>RAG Pipeline - Document-based Q&A</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

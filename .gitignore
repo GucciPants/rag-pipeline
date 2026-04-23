@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment - DO NOT COMMIT API KEYS
+.env
+.env.local
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+*.pid
+
+# Cache
+.cache/
+.pytest_cache/
+.ruff_cache/
+
+# Project specific
+credentials.json
+docs/
+test_*.py
+recreate_qdrant.py
+*.txt
+
+# Node (if used later)
+node_modules/
+npm-debug.log
