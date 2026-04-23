@@ -1,6 +1,6 @@
-# Production-Grade RAG Pipeline
+# RAG Pipeline
 
-A production-ready Retrieval Augmented Generation (RAG) pipeline built with FastAPI, Celery, Redis, Qdrant, and Prometheus. Designed for scalability and real-world deployment.
+A Retrieval Augmented Generation (RAG) pipeline built with FastAPI, Celery, Redis, Qdrant, and Prometheus.
 
 ## Overview
 
